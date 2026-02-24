@@ -1,0 +1,145 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="IRCTC Mini — Search and book train tickets online." />
+  <title>IRCTC Mini — Book Trains</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'common/css/ui.css' %}">
+</head>
+
+<body>
+  <div id="toast"></div>
+
+  <!-- ══ AUTH SCREEN ════════════════════════════════════════════════════════ -->
+  <div id="authScreen">
+    <div class="aw">
+      <div class="ab">
+        <div class="logo">🚆</div>
+        <h1>IRCTC Mini</h1>
+        <p>Your smart train booking companion</p>
+      </div>
+      <div class="ac">
+        <div class="at">
+          <button id="tabL" class="active">Login</button>
+          <button id="tabR">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="fL" class="af active">
+          <div class="fg"><label>Email</label><input id="lE" type="email" placeholder="you@example.com" /></div>
+          <div class="fg"><label>Password</label><input id="lP" type="password" placeholder="••••••••" /></div>
+          <div id="lA" class="alert"></div>
+          <button class="btn btn-p btn-w" id="btnL">🔐 Login</button>
+          <p class="al">No account? <a href="#" id="toReg">Create one</a></p>
+        </div>
+
+        <!-- Register Form -->
+        <div id="fR" class="af">
+          <div class="fg"><label>Full Name</label><input id="rN" placeholder="Ramesh Kumar" /></div>
+          <div class="fg"><label>Email</label><input id="rE" type="email" placeholder="you@example.com" /></div>
+          <div class="fg"><label>Password</label><input id="rP" type="password" placeholder="••••••••" /></div>
+          <div id="rA" class="alert"></div>
+          <button class="btn btn-p btn-w" id="btnR">🚀 Create Account</button>
+          <p class="al">Already have one? <a href="#" id="toLgn">Login</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ APP SCREEN ═════════════════════════════════════════════════════════ -->
+  <div id="appScreen">
+    <div class="shell">
+
+      <!-- Sidebar -->
+      <nav>
+        <div class="nb">
+          <div class="logo">🚆</div>
+          <div>
+            <h2>IRCTC Mini</h2><span>Train Booking</span>
+          </div>
+        </div>
+        <button class="nn active" data-page="search"><span class="ic">🔍</span><span>Search Trains</span></button>
+        <button class="nn" data-page="book"><span class="ic">🎫</span><span>Book Ticket</span></button>
+        <div class="ns"></div>
+        <button class="nn" data-page="mybookings"><span class="ic">📋</span><span>My Bookings</span></button>
+        <div class="nu">
+          <div class="un" id="nUN">—</div>
+          <div class="ue" id="nUE">—</div>
+          <button class="lo" id="btnOut">Sign Out</button>
+        </div>
+      </nav>
+
+      <!-- Main Content -->
+      <main>
+
+        <!-- ── Search Trains ─────────────────────────────── -->
+        <div class="page active" id="page-search">
+          <h1>Search Trains 🔍</h1>
+          <p class="sub">Find available trains between stations</p>
+          <div class="card">
+            <div class="g3">
+              <div class="fg"><label>From Station</label><input id="tF" placeholder="NDLS" /></div>
+              <div class="fg"><label>To Station</label><input id="tT" placeholder="CSMT" /></div>
+              <div class="fg"><label>Journey Date</label><input id="tD" type="date" /></div>
+            </div>
+            <div id="sA" class="alert"></div>
+            <div class="rb" style="margin-top:4px">
+              <button class="btn btn-p" id="btnSr">🔍 Search Trains</button>
+            </div>
+          </div>
+          <div id="sR"></div>
+        </div>
+
+        <!-- ── Book Ticket ────────────────────────────────── -->
+        <div class="page" id="page-book">
+          <h1>Book Ticket 🎫</h1>
+          <p class="sub">Select a train from Search, or enter a Train ID directly</p>
+          <div class="card">
+            <div class="fg" style="max-width:240px">
+              <label>Train ID</label>
+              <input id="bTI" type="number" placeholder="e.g. 1" />
+            </div>
+            <div class="ct" style="margin-bottom:10px">Seats</div>
+            <div class="sc">
+              <button class="cb" id="sM">−</button>
+              <span class="cnt" id="sCnt">1</span>
+              <button class="cb" id="sP">+</button>
+              <span style="font-size:13px;color:var(--muted)">seat(s)</span>
+            </div>
+            <div id="bA" class="alert"></div>
+            <button class="btn btn-p" id="btnBk">🎫 Confirm Booking</button>
+          </div>
+          <div id="bR" class="card" style="display:none">
+            <div class="ct" style="color:var(--ok)">✅ Booking Confirmed!</div>
+            <div id="bRC"></div>
+          </div>
+        </div>
+
+        <!-- ── My Bookings ────────────────────────────────── -->
+        <div class="page" id="page-mybookings">
+          <h1>My Bookings 📋</h1>
+          <p class="sub">All your train reservations in one place</p>
+          <div class="rb" style="margin-top:0;margin-bottom:16px">
+            <button class="btn" id="btnRef">🔄 Refresh</button>
+          </div>
+          <div id="mbA" class="alert"></div>
+          <div id="mbL"></div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="{% static 'common/js/ui.js' %}"></script>
+  <script>
+    // Tab link shortcuts inside auth screen
+    document.getElementById('toReg').addEventListener('click', (e) => { e.preventDefault(); document.getElementById('tabR').click(); });
+    document.getElementById('toLgn').addEventListener('click', (e) => { e.preventDefault(); document.getElementById('tabL').click(); });
+  </script>
+</body>
+
+</html>

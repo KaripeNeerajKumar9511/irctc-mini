@@ -1,0 +1,231 @@
+/* ===================================================
+   IRCTC Mini — User App Styles  (static/common/css/ui.css)
+   =================================================== */
+:root {
+  --bg: #060b18; --surface: #0d1526; --card: #111d35; --card2: #162040;
+  --border: rgba(99,155,255,.15); --border2: rgba(99,155,255,.28);
+  --accent: #4f8cff; --accent2: #7b5cff; --ok: #22d3a5;
+  --warn: #f59e0b; --danger: #f43f5e;
+  --text: #e8eeff; --muted: #7a90b8; --dim: #3a5272;
+  --glow: rgba(79,140,255,.18);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg); color: var(--text); min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse 900px 600px at 10% -10%, rgba(79,140,255,.12), transparent),
+    radial-gradient(ellipse 700px 500px at 90% 5%, rgba(123,92,255,.1), transparent);
+}
+
+/* ── Auth Screen ─────────────────────────────── */
+#authScreen {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 20px;
+}
+.aw  { width: 100%; max-width: 440px; }
+.ab  { text-align: center; margin-bottom: 32px; }
+.ab .logo {
+  width: 64px; height: 64px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 20px; display: flex; align-items: center;
+  justify-content: center; font-size: 32px; margin: 0 auto 16px;
+  box-shadow: 0 8px 32px rgba(79,140,255,.35);
+}
+.ab h1 {
+  font-size: 26px; font-weight: 800;
+  background: linear-gradient(135deg, var(--accent), #a78bfa);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.ab p  { color: var(--muted); font-size: 14px; margin-top: 6px; }
+.ac  { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px; }
+.at  {
+  display: flex; gap: 6px; margin-bottom: 22px;
+  background: rgba(0,0,0,.2); border-radius: 12px; padding: 4px;
+}
+.at button {
+  flex: 1; padding: 9px; border-radius: 9px; border: none;
+  background: transparent; color: var(--muted); font-size: 13px;
+  font-weight: 600; font-family: 'Inter', sans-serif; cursor: pointer; transition: .15s;
+}
+.at button.active { background: var(--card2); color: var(--text); border: 1px solid var(--border2); }
+.af { display: none; }
+.af.active { display: block; }
+.al { text-align: center; margin-top: 18px; font-size: 12px; color: var(--muted); }
+.al a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.al a:hover { text-decoration: underline; }
+
+/* ── App Shell ───────────────────────────────── */
+#appScreen { display: none; }
+.shell { display: flex; min-height: 100vh; }
+
+/* Sidebar */
+nav {
+  width: 230px; flex-shrink: 0; background: var(--surface);
+  border-right: 1px solid var(--border); display: flex; flex-direction: column;
+  padding: 20px 12px; gap: 4px; position: sticky; top: 0; height: 100vh;
+}
+.nb {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px 20px; border-bottom: 1px solid var(--border); margin-bottom: 8px;
+}
+.nb .logo {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 10px; display: flex; align-items: center;
+  justify-content: center; font-size: 18px; flex-shrink: 0;
+}
+.nb h2 { font-size: 14px; font-weight: 700; }
+.nb span { font-size: 11px; color: var(--muted); }
+.nn {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+  border-radius: 10px; border: none; background: transparent;
+  color: var(--muted); cursor: pointer; width: 100%; text-align: left;
+  font-size: 13px; font-weight: 500; font-family: 'Inter', sans-serif; transition: .15s;
+}
+.nn:hover { background: var(--card2); color: var(--text); }
+.nn.active {
+  background: linear-gradient(135deg, rgba(79,140,255,.2), rgba(123,92,255,.15));
+  color: var(--accent); border: 1px solid var(--border2);
+}
+.nn .ic { font-size: 16px; width: 20px; text-align: center; }
+.ns { height: 1px; background: var(--border); margin: 8px 0; }
+.nu {
+  margin-top: auto; background: var(--card);
+  border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+}
+.nu .un {
+  font-size: 13px; font-weight: 600; margin-bottom: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.nu .ue {
+  font-size: 11px; color: var(--muted); margin-bottom: 8px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.lo {
+  width: 100%; padding: 7px; border-radius: 8px;
+  border: 1px solid rgba(244,63,94,.3); background: rgba(244,63,94,.08);
+  color: var(--danger); font-size: 12px; font-weight: 600;
+  font-family: 'Inter', sans-serif; cursor: pointer; transition: .15s;
+}
+.lo:hover { background: rgba(244,63,94,.2); }
+
+main { flex: 1; padding: 28px; overflow-y: auto; max-width: 900px; }
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── Typography & Base ───────────────────────── */
+h1 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+.sub { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 22px; margin-bottom: 16px;
+}
+.ct  { font-size: 15px; font-weight: 700; margin-bottom: 16px; }
+.g3  { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.fg  { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+label {
+  font-size: 11px; font-weight: 600; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .04em;
+}
+input {
+  background: rgba(0,0,0,.3); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 12px; color: var(--text);
+  font-size: 13px; font-family: 'Inter', sans-serif;
+  outline: none; width: 100%; transition: .15s;
+}
+input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
+input::placeholder { color: var(--dim); }
+input[type=date] { color-scheme: dark; }
+.btn {
+  display: inline-flex; align-items: center; gap: 7px; padding: 10px 18px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: rgba(79,140,255,.1); color: var(--text);
+  font-size: 13px; font-weight: 600; font-family: 'Inter', sans-serif;
+  cursor: pointer; transition: .15s;
+}
+.btn:hover { background: rgba(79,140,255,.22); border-color: var(--accent); }
+.btn-p {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border: none; box-shadow: 0 4px 20px rgba(79,140,255,.3); color: #fff;
+}
+.btn-p:hover { filter: brightness(1.1); box-shadow: 0 6px 24px rgba(79,140,255,.4); }
+.btn-w { width: 100%; justify-content: center; }
+.rb { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+
+/* Alert */
+.alert {
+  border-radius: 10px; padding: 10px 14px; font-size: 13px;
+  margin-bottom: 14px; display: none; line-height: 1.4;
+}
+.alert.ok  { background: rgba(34,211,165,.1); border: 1px solid rgba(34,211,165,.3); color: var(--ok); display: block; }
+.alert.err { background: rgba(244,63,94,.1);  border: 1px solid rgba(244,63,94,.3);  color: var(--danger); display: block; }
+
+/* Toast */
+#toast {
+  position: fixed; bottom: 24px; right: 24px;
+  z-index: 999; display: flex; flex-direction: column; gap: 8px;
+}
+.ti {
+  padding: 12px 18px; border-radius: 12px; font-size: 13px;
+  font-weight: 500; border: 1px solid; animation: si .25s ease; max-width: 320px;
+}
+.ti.ok   { background: #0d2a1e; border-color: var(--ok);     color: var(--ok);     }
+.ti.err  { background: #2a0d14; border-color: var(--danger); color: var(--danger); }
+.ti.info { background: #0d1a2a; border-color: var(--accent);  color: var(--accent); }
+@keyframes si { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: none; } }
+
+/* Train cards */
+.tc {
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px; margin-bottom: 10px;
+  transition: .2s; cursor: pointer;
+}
+.tc:hover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--glow); }
+.tr { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.st { font-size: 20px; font-weight: 800; letter-spacing: .02em; }
+.rl { flex: 1; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; }
+.ra { color: var(--accent2); font-size: 14px; }
+.tm { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.ch { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+.ch strong { color: var(--text); font-weight: 600; }
+.ab2 { margin-left: auto; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.ab2.good { background: rgba(34,211,165,.12); color: var(--ok);   border: 1px solid rgba(34,211,165,.3); }
+.ab2.low  { background: rgba(245,158,11,.12); color: var(--warn);  border: 1px solid rgba(245,158,11,.3); }
+.ab2.none { background: rgba(244,63,94,.12);  color: var(--danger); border: 1px solid rgba(244,63,94,.3); }
+
+/* Seat counter */
+.sc  { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.sc .cnt { font-size: 28px; font-weight: 800; min-width: 40px; text-align: center; }
+.cb {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid var(--border2); background: var(--card2);
+  color: var(--text); font-size: 20px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: .15s;
+}
+.cb:hover { background: var(--accent); border-color: var(--accent); }
+
+/* Booking cards */
+.bkc {
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px; margin-bottom: 10px;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.bs { padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+.bs.CONFIRMED { background: rgba(34,211,165,.12); color: var(--ok);    border: 1px solid rgba(34,211,165,.3); }
+.bs.CANCELLED { background: rgba(244,63,94,.12);  color: var(--danger); border: 1px solid rgba(244,63,94,.3); }
+.bi { flex: 1; }
+.br { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.bd { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.em { text-align: center; padding: 40px; color: var(--muted); }
+.em .ei { font-size: 44px; margin-bottom: 12px; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--dim); border-radius: 99px; }
+
+@media (max-width: 700px) {
+  nav { width: 60px; }
+  .nn span, .nb h2, .nb span { display: none; }
+  .g3 { grid-template-columns: 1fr; }
+}

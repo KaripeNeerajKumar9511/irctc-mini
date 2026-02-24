@@ -1,0 +1,675 @@
+/* ===================================================
+   IRCTC Admin Panel — Styles  (static/common/css/admin.css)
+   =================================================== */
+:root {
+    --bg: #050a14;
+    --sur: #0a1020;
+    --card: #0f1830;
+    --c2: #132040;
+    --bo: rgba(255, 160, 60, .15);
+    --bo2: rgba(255, 160, 60, .3);
+    --ac: #ff9f43;
+    --ac2: #ee5a24;
+    --ok: #22d3a5;
+    --dn: #f43f5e;
+    --tx: #f0e8dc;
+    --mu: #9a8a7a;
+    --dm: #3a3028;
+    --gl: rgba(255, 159, 67, .15);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--tx);
+    min-height: 100vh;
+    background-image:
+        radial-gradient(ellipse 800px 500px at 15% -10%, rgba(255, 160, 60, .1), transparent),
+        radial-gradient(ellipse 600px 400px at 85% 10%, rgba(238, 90, 36, .08), transparent);
+}
+
+/* ── Admin Auth Screen ─────────────────────────── */
+#aS {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.aw {
+    width: 100%;
+    max-width: 420px;
+}
+
+.ab {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.ab .lg {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, var(--ac), var(--ac2));
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin: 0 auto 14px;
+    box-shadow: 0 8px 32px rgba(255, 159, 67, .3);
+}
+
+.ab h1 {
+    font-size: 24px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--ac), #ffd32a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.ab p {
+    color: var(--mu);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.acard {
+    background: var(--card);
+    border: 1px solid var(--bo);
+    border-radius: 20px;
+    padding: 28px;
+}
+
+.badge-staff {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 159, 67, .1);
+    border: 1px solid var(--bo2);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--ac);
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--mu);
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: var(--ac);
+}
+
+/* ── Admin App Shell ───────────────────────────── */
+#aA {
+    display: none;
+}
+
+.shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+nav {
+    width: 240px;
+    flex-shrink: 0;
+    background: var(--sur);
+    border-right: 1px solid var(--bo);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 12px;
+    gap: 4px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.nb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px 20px;
+    border-bottom: 1px solid var(--bo);
+    margin-bottom: 8px;
+}
+
+.nb .lg2 {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--ac), var(--ac2));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.nb h2 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ac);
+}
+
+.nb span {
+    font-size: 11px;
+    color: var(--mu);
+}
+
+.nn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: var(--mu);
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    transition: .15s;
+}
+
+.nn:hover {
+    background: var(--c2);
+    color: var(--tx);
+}
+
+.nn.active {
+    background: rgba(255, 159, 67, .15);
+    color: var(--ac);
+    border: 1px solid var(--bo2);
+}
+
+.nn .ic {
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+}
+
+.ns {
+    height: 1px;
+    background: var(--bo);
+    margin: 8px 0;
+}
+
+.nu {
+    margin-top: auto;
+    background: var(--card);
+    border: 1px solid var(--bo);
+    border-radius: 10px;
+    padding: 10px 12px;
+}
+
+.nu .ul {
+    font-size: 11px;
+    color: var(--mu);
+    margin-bottom: 2px;
+}
+
+.nu .ue {
+    font-size: 12px;
+    color: var(--ac);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.lo {
+    width: 100%;
+    padding: 7px;
+    border-radius: 8px;
+    border: 1px solid rgba(244, 63, 94, .3);
+    background: rgba(244, 63, 94, .08);
+    color: var(--dn);
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: .15s;
+}
+
+.lo:hover {
+    background: rgba(244, 63, 94, .2);
+}
+
+.ul2 {
+    display: block;
+    text-align: center;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--mu);
+    text-decoration: none;
+}
+
+.ul2:hover {
+    color: var(--ac);
+}
+
+main {
+    flex: 1;
+    padding: 28px;
+    overflow-y: auto;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* ── Typography ─────────────────────────────────── */
+h1 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.sub {
+    color: var(--mu);
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--bo);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 16px;
+}
+
+.ct {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.g2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.g3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+}
+
+.fg {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--mu);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+input {
+    background: rgba(0, 0, 0, .3);
+    border: 1px solid var(--bo);
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: var(--tx);
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    width: 100%;
+    transition: .15s;
+}
+
+input:focus {
+    border-color: var(--ac);
+    box-shadow: 0 0 0 3px var(--gl);
+}
+
+input::placeholder {
+    color: var(--dm);
+}
+
+input[type=date] {
+    color-scheme: dark;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--bo);
+    background: rgba(255, 159, 67, .1);
+    color: var(--tx);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: .15s;
+}
+
+.btn:hover {
+    background: rgba(255, 159, 67, .25);
+    border-color: var(--ac);
+}
+
+.btn-p {
+    background: linear-gradient(135deg, var(--ac), var(--ac2));
+    border: none;
+    box-shadow: 0 4px 20px rgba(255, 159, 67, .3);
+    color: #fff;
+}
+
+.btn-p:hover {
+    filter: brightness(1.1);
+}
+
+.btn-d {
+    background: rgba(244, 63, 94, .1);
+    border-color: rgba(244, 63, 94, .3);
+    color: var(--dn);
+}
+
+.btn-d:hover {
+    background: rgba(244, 63, 94, .22);
+}
+
+.btn-w {
+    width: 100%;
+    justify-content: center;
+}
+
+.rb {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 12px;
+}
+
+/* Alert */
+.alert {
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    margin-bottom: 12px;
+    display: none;
+    line-height: 1.4;
+}
+
+.alert.ok {
+    background: rgba(34, 211, 165, .1);
+    border: 1px solid rgba(34, 211, 165, .3);
+    color: var(--ok);
+    display: block;
+}
+
+.alert.err {
+    background: rgba(244, 63, 94, .1);
+    border: 1px solid rgba(244, 63, 94, .3);
+    color: var(--dn);
+    display: block;
+}
+
+.alert.info {
+    background: rgba(255, 159, 67, .1);
+    border: 1px solid var(--bo2);
+    color: var(--ac);
+    display: block;
+}
+
+/* Toast */
+#toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ti {
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid;
+    animation: si .25s ease;
+    max-width: 320px;
+}
+
+.ti.ok {
+    background: #0d2a1e;
+    border-color: var(--ok);
+    color: var(--ok);
+}
+
+.ti.err {
+    background: #2a0d14;
+    border-color: var(--dn);
+    color: var(--dn);
+}
+
+.ti.info {
+    background: #1a1005;
+    border-color: var(--ac);
+    color: var(--ac);
+}
+
+@keyframes si {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ── Dashboard Stats ────────────────────────────── */
+.sg {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.sc {
+    background: var(--card);
+    border: 1px solid var(--bo);
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.sc::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--ac), var(--ac2));
+}
+
+.sn {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--ac);
+    line-height: 1;
+}
+
+.sl {
+    font-size: 12px;
+    color: var(--mu);
+    margin-top: 6px;
+}
+
+/* ── Train Table ────────────────────────────────── */
+.tbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.tbar input {
+    max-width: 260px;
+}
+
+.tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.tbl th {
+    text-align: left;
+    padding: 10px 12px;
+    color: var(--mu);
+    font-size: 11px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--bo);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tbl td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255, 160, 60, .06);
+    vertical-align: middle;
+}
+
+.tbl tr:hover td {
+    background: rgba(255, 159, 67, .04);
+}
+
+.tn {
+    font-weight: 700;
+    color: var(--ac);
+}
+
+.av {
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.av.good {
+    background: rgba(34, 211, 165, .12);
+    color: var(--ok);
+}
+
+.av.low {
+    background: rgba(255, 159, 67, .15);
+    color: var(--ac);
+}
+
+.av.none {
+    background: rgba(244, 63, 94, .12);
+    color: var(--dn);
+}
+
+.eb {
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--bo2);
+    background: transparent;
+    color: var(--ac);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+}
+
+.eb:hover {
+    background: rgba(255, 159, 67, .1);
+}
+
+.pg {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--mu);
+}
+
+/* ── Analytics ──────────────────────────────────── */
+.em {
+    text-align: center;
+    padding: 40px;
+    color: var(--mu);
+}
+
+.em .ei {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--dm);
+    border-radius: 99px;
+}
+
+@media (max-width: 700px) {
+    nav {
+        width: 60px;
+    }
+
+    .nn span,
+    .nb h2,
+    .nb span {
+        display: none;
+    }
+
+    .g2,
+    .g3,
+    .sg {
+        grid-template-columns: 1fr;
+    }
+}
